@@ -10,7 +10,7 @@ const CORE=['./','index.html','style.css','manifest.json','icon-192.png',
  'images/perso.png','images/allie.png','images/ennemi.png','images/clone.png','images/ko.png','images/fiche.png','images/combat.png','images/map.png','images/des.png','images/techniques.png','images/niveaux.png','images/menu.png','images/lapin.png','images/loup.png','images/ours.png','images/oni.png','images/bijuu.png'];
 self.addEventListener('install',e=>{
  e.waitUntil((async()=>{const c=await caches.open(CACHE);
-  await Promise.all(CORE.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>{})));   // un fichier absent n'empêche pas l'installation
+  await Promise.all(CORE.map(async u=>{try{const res=await fetch(new Request(u,{cache:'reload'}));if(res.ok&&!/text\/html/.test(res.headers.get('Content-Type')||'')||/index\.html|^\.\/$/.test(u))await c.put(u,res)}catch(e){}}));   // ignore les fichiers absents (et les fausses pages 404 renvoyées en HTML)   // un fichier absent n'empêche pas l'installation
   await self.skipWaiting()})());
 });
 self.addEventListener('activate',e=>{
@@ -22,7 +22,7 @@ async function ranged(req,res){const buf=await res.arrayBuffer(),m=/bytes=(\d*)-
  return new Response(buf.slice(s,e+1),{status:206,headers:{'Content-Type':res.headers.get('Content-Type')||'audio/mpeg','Content-Range':`bytes ${s}-${e}/${size}`,'Content-Length':String(e-s+1)}})}
 self.addEventListener('fetch',e=>{
  const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
- if(r.headers.has('range')){e.respondWith((async()=>{const c=await caches.open(CACHE),hit=await c.match(r.url,{ignoreSearch:true});return hit?ranged(r,hit):fetch(r)})());return}
+ if(r.headers.has('range')){e.respondWith((async()=>{const c=await caches.open(CACHE),hit=await c.match(r.url,{ignoreSearch:true});return hit&&!/text\/html/.test(hit.headers.get('Content-Type')||'')?ranged(r,hit):fetch(r)})());return}
  e.respondWith((async()=>{
   const c=await caches.open(CACHE);
   try{const res=await fetch(r);if(res&&res.ok&&res.type==='basic')c.put(r,res.clone());return res}
