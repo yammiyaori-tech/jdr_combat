@@ -1,0 +1,26 @@
+/* Service worker Floruto JDR — hors-ligne + mises à jour automatiques.
+   Stratégie : réseau d'abord (les modifications arrivent dès qu'on est en ligne), cache en secours. */
+const VERSION='v7';
+const CACHE='floruto-jdr-'+VERSION;
+const CORE=['./','index.html','style.css','manifest.json','icon-192.png',
+ 'js/welcome.js','js/morph.js','js/core.js','js/storage.js','js/combat.js','js/tech.js','js/ui.js','js/fiche.js','js/niveaux.js','js/traps.js','js/menu.js','js/map.js','js/backups.js','js/extras.js','js/dice3d.js','js/dicetex.js','js/diceset.js','js/dicerender.js','js/fx.js','js/diceui.js','js/main.js',
+ 'images/mokuton-branche.png','images/tanuki-marionnette.gif',
+ 'images/bg.png','images/parchemin.png','images/spirale.png','images/feuille.png','images/rouleau.png','images/bandeau.png',
+ 'images/scroll1.png','images/scroll2.png','images/scroll3.png','images/scrollmap1.png','images/scrollmap2.png','images/scrollmap3.png','images/scrollbas1.png','images/scrollbas2.png','images/scrollbas3.png',
+ 'images/perso.png','images/allie.png','images/ennemi.png','images/clone.png','images/ko.png','images/fiche.png','images/combat.png','images/map.png','images/des.png','images/techniques.png','images/niveaux.png','images/menu.png','images/lapin.png','images/loup.png','images/ours.png','images/oni.png','images/bijuu.png'];
+self.addEventListener('install',e=>{
+ e.waitUntil((async()=>{const c=await caches.open(CACHE);
+  await Promise.all(CORE.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>{})));   // un fichier absent n'empêche pas l'installation
+  await self.skipWaiting()})());
+});
+self.addEventListener('activate',e=>{
+ e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('floruto-jdr-')&&k!==CACHE)await caches.delete(k);await self.clients.claim()})());
+});
+self.addEventListener('fetch',e=>{
+ const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
+ e.respondWith((async()=>{
+  const c=await caches.open(CACHE);
+  try{const res=await fetch(r);if(res&&res.ok&&res.type==='basic')c.put(r,res.clone());return res}
+  catch(err){const hit=await c.match(r,{ignoreSearch:true});if(hit)return hit;if(r.mode==='navigate'){const idx=await c.match('index.html');if(idx)return idx}throw err}
+ })());
+});

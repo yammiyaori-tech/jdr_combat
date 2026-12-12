@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Floruto JDR</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a0d19">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header>
+ <div id="top"><span id="profiles"></span><div class="pills"><span class="pill">Tour <b id="tour"></b></span><span class="pill">Armure <b id="red"></b></span><span class="pill">Réserve <b id="rsv"></b></span></div><small id="sv"></small></div>
+ <div class="gauges">
+  <div class="bar" onclick="setCur('pv')" title="Toucher pour modifier"><i id="pvb"></i><span id="pvt"></span></div>
+  <div class="bar" onclick="setCur('ch')" title="Toucher pour modifier"><i id="chb"></i><span id="cht"></span></div>
+ </div>
+</header>
+<input type="file" id="f" accept=".json" style="display:none" onchange="imp(this.files[0])"><div id="warn" style="padding:0 14px"></div>
+<div id="welcome-screen">
+  <div id="start-prompt">Appuyer pour démarrer</div>
+</div>
+ <main id="cv">
+ <div>
+  <section>
+   <div class="hd"><h2>Timeline</h2><div class="btns"><button class="sm" onclick="addO('a')">+ Allié</button><button class="sm" onclick="addO('e')">+ Ennemi</button></div></div>
+   <div id="tl"></div>
+   <p class="muted" style="margin:0 0 4px">Touche un personnage pour saisir ses dégâts. Glisse-le pour changer l'ordre de jeu.</p>
+  </section>
+  <section>
+   <div id="alr"></div><div class="hd"><h2>Tour en cours</h2><div class="btns"><button class="sm d" onclick="newFight()">↻ Nouveau combat</button></div></div>
+   <div class="row"><div><label>Malaxage (% chakra max)</label><input id="mal" type="number" inputmode="numeric"></div><div><label class="ck"><input type="checkbox" id="ign">Ignore l'armure</label></div></div>
+   <div id="gs"></div><div class="sub">Techniques</div><div class="grid" id="gt"></div>
+   <div class="sub">Consommables</div><div class="grid" id="gc"></div>
+   <div class="sub">Lancé ce tour</div><div id="pend"></div>
+  </section>
+ </div>
+ <div>
+  <section><h2>Effets actifs</h2><div id="act"></div></section>
+  <section><h2>Journal</h2><div id="log"></div></section>
+ </div>
+</main>
+<div id="fiche" style="display:none"></div><div id="tech" style="display:none"></div><div id="lvl" style="display:none"></div><div id="grid" style="display:none"></div><div id="dice" style="display:none"></div><div id="traps" style="display:none"></div>
+<div id="ko"><img src="images/ko.png" alt="" onerror="this.remove()" style="max-width:min(70vw,340px)"><h1>☠ Vous êtes KO</h1><p id="kop"></p><button class="p" onclick="S.ko='';save()">Continuer</button><button onclick="S.ko='';undo()">↶ Annuler le tour</button></div>
+<div id="abar"><span class="info" id="pcount"></span><button onclick="undo()">Annuler</button><button class="p" onclick="validate()">Valider le tour</button></div>
+<nav>
+ <button data-v="f" onclick="showView('f')"><img src="images/fiche.png" alt="" onerror="this.style.display='none'"><span>Fiche</span></button>
+ <button data-v="c" onclick="showView('c')"><img src="images/combat.png" alt="" onerror="this.style.display='none'"><span>Combat</span></button>
+ <button data-v="g" onclick="showView('g')"><img src="images/map.png" alt="" onerror="this.style.display='none'"><span>Map</span></button>
+ <button data-v="d" onclick="showView('d')"><img src="images/des.png" alt="" onerror="this.outerHTML='<i class=ico>🎲</i>'"><span>Dés</span></button>
+ <button data-v="t" onclick="showView('t')"><img src="images/techniques.png" alt="" onerror="this.style.display='none'"><span>Techniques</span></button>
+ <button data-v="n" onclick="showView('n')"><img src="images/niveaux.png" alt="" onerror="this.style.display='none'"><span>Niveaux</span></button>
+ <button onclick="openMenu()"><img src="images/menu.png" alt="" onerror="this.style.display='none'"><span>Menu</span></button>
+</nav>
+<div id="modal"><div id="mb"></div></div>
+<div id="tanukiEgg" aria-hidden="true">
+ <img id="tanukiBranch" src="images/mokuton-branche.png" alt="" aria-hidden="true" onerror="console.error('Image Mokuton introuvable : images/mokuton-branche.png')">
+ <button id="tanukiPuppet" type="button" aria-label="Cliquer sur la marionnette tanuki pour découvrir une épreuve secrète" onclick="tanukiSecret()">
+  <img src="images/tanuki-marionnette.gif" alt="Marionnette tanuki ninja suspendue à ses fils" onerror="console.error('Image tanuki introuvable : images/tanuki-marionnette.gif')">
+ </button>
+</div>
+
+<script src="js/welcome.js"></script>
+<script src="js/morph.js"></script>
+<script src="js/core.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/combat.js"></script>
+<script src="js/tech.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/fiche.js"></script>
+<script src="js/niveaux.js"></script>
+<script src="js/traps.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/map.js"></script>
+<script src="js/backups.js"></script>
+<script src="js/extras.js"></script>
+<script src="js/dice3d.js"></script>
+<script src="js/dicetex.js"></script>
+<script src="js/diceset.js"></script>
+<script src="js/dicerender.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/diceui.js"></script>
+<script src="js/main.js"></script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){})</script>
+</body></html>
