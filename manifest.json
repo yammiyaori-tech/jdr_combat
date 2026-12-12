@@ -1,6 +1,6 @@
 {
- "name": "Gestionnaire de combat JDR",
- "short_name": "Combat JDR",
+ "name": "Floruto JDR",
+ "short_name": "Floruto JDR",
  "start_url": "./index.html",
  "scope": "./",
  "display": "standalone",
@@ -15,7 +15,7 @@
    "purpose": "any maskable"
   },
   {
-   "src": "icon-512.png",
+   "src": "icon-192.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any maskable"
