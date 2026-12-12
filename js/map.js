@@ -1,0 +1,19 @@
+function setG(k,v){S.grid[k]=Math.max(4,Math.min(40,+v||18));persist();renderGrid()}
+function moveRange(){let v=ev(S.fiche.deplacement);if(!v){const m=String(S.fiche.deplacement||'').match(/\d+(?:[.,]\d+)?/g);v=m?m.reduce((a,b)=>a+parseFloat(b.replace(',','.')),0):0}return Math.floor(v)}
+function setRng(k,v){S.grid[k]=v;renderGrid()}
+function drawRng(){const G=S.grid,box=$('#rng');if(!box)return;const r=moveRange(),p=S.pos.me;let h='';
+ if(G.rng&&r>0&&p){const sq=G.mode!='d';for(let y=Math.max(0,p[1]-r);y<=Math.min(G.h-1,p[1]+r);y++)for(let x=Math.max(0,p[0]-r);x<=Math.min(G.w-1,p[0]+r);x++){const dx=Math.abs(x-p[0]),dy=Math.abs(y-p[1]);if(!dx&&!dy)continue;if(sq?Math.max(dx,dy)>r:dx+dy>r)continue;h+=`<div class="rc" style="left:${x*100/G.w}%;top:${y*100/G.h}%;width:${100/G.w}%;height:${100/G.h}%"></div>`}}box.innerHTML=h}
+let GRO=null;
+function gridFit(){const m=document.querySelector('.vs');if(!m)return;const w=m.getBoundingClientRect().width;if(w>0)m.style.setProperty('--cell',(w/(S.grid.w+2)).toFixed(2)+'px')}
+function renderGrid(){const G=S.grid,occ=new Set(Object.keys(S.pos).map(k=>S.pos[k]+'')),r=moveRange();
+ Object.keys(S.pos).forEach(k=>S.pos[k]=[Math.min(S.pos[k][0],G.w-1),Math.min(S.pos[k][1],G.h-1)]);
+ S.order.forEach(o=>{if(S.pos[o.id])return;for(let y=0;y<G.h;y++)for(let x=0;x<G.w;x++)if(!occ.has([x,y]+'')){S.pos[o.id]=[x,y];occ.add([x,y]+'');return}});
+ $('#grid').mhtml=`<div class="pad"><section><h2>Carte</h2><div class="two" style="margin-top:0"><div><label>Colonnes</label><input type="number" value="${G.w}" onchange="setG('w',this.value)"></div><div><label>Lignes</label><input type="number" value="${G.h}" onchange="setG('h',this.value)"></div></div>
+ <label class="ck"><input type="checkbox" ${G.rng?'checked':''} onchange="setRng('rng',this.checked)">Afficher ma portée de déplacement${r>0?' ('+r+' cases)':''}</label>
+ ${G.rng?`${r>0?'':'<p class="muted">Renseigne « Déplacement » dans la fiche (ex : 3+2).</p>'}<label>Calcul de la distance</label><select onchange="setRng('mode',this.value)"><option value="s" ${G.mode!='d'?'selected':''}>Carré : les diagonales comptent 1 case</option><option value="d" ${G.mode=='d'?'selected':''}>Losange : pas de diagonale</option></select>`:''}</section>
+ <section style="padding:8px"><div class="vs"><div class="vsr vsT"><i></i><i></i><i></i></div><div class="vs-mid"><div class="vsbg"><i></i><i></i><i></i></div><div style="position:relative;width:100%;height:0;padding-bottom:${100*G.h/G.w}%"><div id="bd" style="position:absolute;inset:0;background-image:linear-gradient(rgba(90,60,30,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(90,60,30,.22) 1px,transparent 1px);background-size:${100/G.w}% ${100/G.h}%;overflow:hidden"><div id="rng"></div>${S.order.map(o=>{const p=S.pos[o.id]||[0,0];return `<div class="tok" data-id="${o.id}" style="left:${p[0]*100/G.w}%;top:${p[1]*100/G.h}%;width:${100/G.w}%;height:${100/G.h}%">${av(o)}</div>`}).join('')}</div></div></div><div class="vsr vsB"><i></i><i></i><i></i></div></div></section>
+ <p class="muted" style="padding:0 6px">Vert : toi · Bleu : alliés · Rouge : ennemis · Gris : clones. Glisse un jeton pour le déplacer. Les jetons suivent la timeline du combat.</p></div>`;
+ drawRng();document.querySelectorAll('.tok').forEach(t=>t.onpointerdown=e=>dragTok(e,t));gridFit();if(window.ResizeObserver){if(GRO)GRO.disconnect();GRO=new ResizeObserver(gridFit);GRO.observe(document.querySelector('.vs'))}}
+function dragTok(e,t){e.preventDefault();const r=$('#bd').getBoundingClientRect(),G=S.grid,id=t.dataset.id;t.setPointerCapture(e.pointerId);t.style.zIndex=5;
+ t.onpointermove=m=>{const x=Math.max(0,Math.min(G.w-1,Math.floor((m.clientX-r.left)/r.width*G.w))),y=Math.max(0,Math.min(G.h-1,Math.floor((m.clientY-r.top)/r.height*G.h)));S.pos[id]=[x,y];t.style.left=x*100/G.w+'%';t.style.top=y*100/G.h+'%';if(id=='me')drawRng()};
+ t.onpointerup=()=>{t.onpointermove=t.onpointerup=null;persist()}}
