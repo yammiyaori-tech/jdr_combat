@@ -49,6 +49,7 @@ function render(){ensureIds();const P=S.perso,red=P.armure+stRed()+S.actifs.redu
  $('#rsv').textContent=S.reserve;
  const mi=S.order.findIndex(o=>o.c=='me');
  $('#tl').mhtml=`<div class="tl">${S.order.map((o,i)=>`<div class="tln ${o.c}${S.sel==o.id?' sel':''}" onpointerdown="tlDown(event,${i})"><span class="num">${i+1}</span>${av(o)}${o.d||o.u?`<span class="dm">${esc(o.d||o.u)}</span>`:''}<small>${o.c=='me'?esc(S.fiche.prenom||'Moi'):esc(o.n)}${o.c=='k'?' · '+Math.max(0,o.ch):''}</small></div>`).join('')}</div>`;
+ if(typeof KOSEEN==='undefined')window.KOSEEN=!!S.ko;else if(S.ko&&!KOSEEN)sndKO();KOSEEN=!!S.ko;
  $('#ko').style.display=S.ko?'flex':'none';$('#kop').textContent=S.ko=='PV'?'Tes PV sont tombés à 0.':'Tu n’as plus de chakra.';
  $('#alr').mhtml=alerts().map(x=>`<div class="alr">${x}</div>`).join('');
  $('#pcount').textContent=S.pend.length?S.pend.length+' action(s) prête(s)':'Aucune action lancée'}
