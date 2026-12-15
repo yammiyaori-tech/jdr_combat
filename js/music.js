@@ -22,7 +22,7 @@ function musicLoad(){if(MUS_LOADING)return MUS_LOADING;
     const buf=await r.arrayBuffer(),head=new TextDecoder().decode(buf.slice(0,60));
     if(/git-lfs/i.test(head)){mLog(u+' → pointeur Git LFS reçu ('+buf.byteLength+' octets) : le vrai MP3 n’est pas sur le serveur');continue}
     if(/<\s*(!doctype|html)/i.test(head)){mLog(u+' → une page HTML est reçue à la place du MP3');continue}
-    if(buf.byteLength<2000){mLog(u+' → fichier trop petit ('+buf.byteLength+' octets)');continue}
+    if(buf.byteLength<20000){const t=new TextDecoder().decode(buf.slice(0,120)).replace(/[^\x20-\x7eÀ-ÿ]+/g,' ').trim();mLog(u+' → fichier trop petit : '+buf.byteLength+' octets, type « '+(r.headers.get('content-type')||'?')+' », début : « '+t.slice(0,90)+' »');continue}
     MUS.src=URL.createObjectURL(new Blob([buf],{type:'audio/mpeg'}));MUS_ERR=false;mLog(u+' → chargé ('+Math.round(buf.byteLength/1024)+' Ko)');
     if(musicOn())musicPlay(true);return true}
    catch(e){mLog(u+' → '+(e&&e.message||e))}}
