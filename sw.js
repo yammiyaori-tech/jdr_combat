@@ -1,9 +1,9 @@
 /* Service worker Floruto JDR — hors-ligne + mises à jour automatiques.
    Stratégie : réseau d'abord (les modifications arrivent dès qu'on est en ligne), cache en secours. */
-const VERSION='v12';
+const VERSION='v13';
 const CACHE='floruto-jdr-'+VERSION;
 const CORE=['./','index.html','style.css','manifest.json','icon-192.png',
- 'js/welcome.js','js/morph.js','js/theme.js','js/core.js','js/storage.js','js/combat.js','js/tech.js','js/ui.js','js/fiche.js','js/niveaux.js','js/traps.js','js/menu.js','js/map.js','js/backups.js','js/notes.js','js/statuts.js','js/partie.js','js/share.js','js/extras.js','js/dice3d.js','js/dicetex.js','js/diceset.js','js/dicerender.js','js/fx.js','js/music.js','audio/Floruto.mp3','js/diceui.js','js/main.js',
+ 'js/welcome.js','js/morph.js','js/theme.js','js/core.js','js/storage.js','js/combat.js','js/tech.js','js/ui.js','js/fiche.js','js/niveaux.js','js/traps.js','js/menu.js','js/map.js','js/backups.js','js/notes.js','js/statuts.js','js/partie.js','js/share.js','js/paliers.js','js/extras.js','js/dice3d.js','js/dicetex.js','js/diceset.js','js/dicerender.js','js/fx.js','js/music.js','audio/Floruto.mp3','js/diceui.js','js/main.js',
  'images/mokuton-branche.png','images/tanuki-marionnette.gif',
  'images/bg.png','images/parchemin.png','images/spirale.png','images/feuille.png','images/rouleau.png','images/bandeau.png',
  'images/scroll1.png','images/scroll2.png','images/scroll3.png','images/scrollmap1.png','images/scrollmap2.png','images/scrollmap3.png','images/scrollbas1.png','images/scrollbas2.png','images/scrollbas3.png',

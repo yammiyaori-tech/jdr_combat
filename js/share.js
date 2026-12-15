@@ -20,6 +20,7 @@ function openShare(){const c=ghCfg(),ok=c.o&&c.r;
  <label class="ck"><input type="checkbox" id="gh_p" ${c.photo?'checked':''}>Inclure la photo (fichier plus lourd)</label><label class="ck"><input type="checkbox" id="gh_n" ${c.notes?'checked':''}>Inclure les notes de session</label>
  <details class="help2"><summary>🔑 Comment créer le jeton (mobile)</summary><p style="font-size:13px">GitHub → ton profil → Settings → Developer settings → Personal access tokens → <b>Fine-grained tokens</b> → Generate. Limite-le à <b>ce seul dépôt</b>, permission <b>Contents : Read and write</b>. Le jeton reste stocké sur cet appareil uniquement. ⚠ Dans un dépôt public, tout le monde peut lire les fiches.</p></details>
  <div class="two"><button onclick="ghSaveCfg(true)">💾 Enregistrer</button><button onclick="ghTest()">🔌 Tester</button></div>
+ <div class="two"><button onclick="ghCfgCopy()">📋 Copier la config</button><button onclick="ghCfgPaste()">📥 Coller la config</button></div>
  <div class="two"><button class="p" onclick="ghPush(false)" ${ok?'':'disabled'}>⬆ Envoyer cette fiche</button><button onclick="ghPush(true)" ${ok?'':'disabled'}>⬆ Envoyer toutes</button></div>
  <button style="width:100%;margin-top:8px" onclick="ghPull()" ${ok?'':'disabled'}>⬇ Voir / importer les fiches du dépôt</button>
  <button style="width:100%;margin-top:8px" onclick="ghLink()" ${ok?'':'disabled'}>🔗 Lien de partage de cette fiche</button>
@@ -69,3 +70,8 @@ function ghBoot(){let q;try{q=new URLSearchParams(location.search)}catch(e){retu
   try{history.replaceState(null,'',location.pathname)}catch(e){}
   if(!confirm('Importer la fiche partagée « '+p.split('/').pop()+' » ?'))return;
   try{const ch=await ghFetch(p,m[2],m[1]);await ghApply(ch,p,'');alert('Fiche « '+(ch.label||'?')+' » importée.')}catch(e){alert('Import impossible : '+e.message)}},300)}
+
+/* transfert de la configuration (jeton compris) vers un autre appareil : à coller dans l'autre appli */
+function ghCfgCopy(){const c=ghSaveCfg();if(c.tok&&!confirm('Le code copié contient ton JETON. Ne le partage qu’avec toi-même (message à soi-même, par exemple). Continuer ?'))return;
+ const t='JDRGH:'+btoa(unescape(encodeURIComponent(JSON.stringify(c))));try{navigator.clipboard.writeText(t);ghMsg('Config copiée. Colle-la sur l’autre appareil avec « Coller la config ».',true)}catch(e){prompt('Copie ce code :',t)}}
+function ghCfgPaste(){const t=prompt('Colle le code de configuration');if(!t)return;try{const c=JSON.parse(decodeURIComponent(escape(atob(t.trim().replace(/^JDRGH:/,'')))));if(typeof c!='object'||!c)throw 0;localStorage.setItem(GH_K,JSON.stringify(Object.assign(ghCfg(),c)));openShare();ghMsg('Config importée ✔',true)}catch(e){ghMsg('Code invalide.',false)}}
