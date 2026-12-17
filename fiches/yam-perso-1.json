@@ -1,0 +1,775 @@
+{
+ "app": "jdr-combat",
+ "type": "fiche",
+ "v": 1,
+ "savedAt": "2026-12-17T09:58:16.212Z",
+ "character": {
+  "id": "perso-1",
+  "label": "Yam",
+  "v": 5,
+  "perso": {
+   "vieMax": 1270,
+   "chakraMax": 4730,
+   "armure": 95,
+   "shintai": 40,
+   "seishin": 100,
+   "nindo": 0,
+   "taijutsu": 1,
+   "genjutsu": 0,
+   "nin": 30,
+   "supido": 25,
+   "seido": 0,
+   "shikibetsu": 25,
+   "spe1": 110,
+   "spe2": 0,
+   "spe3": 0
+  },
+  "fiche": {
+   "prenom": "Yam",
+   "nom": "Miyaori",
+   "race": "Non-humain",
+   "niveau": "26",
+   "souvenirs": "13",
+   "affinite": "Mokuton",
+   "deplacement": "5",
+   "lancer": "3",
+   "phaseAtt": "1",
+   "phaseDep": "1",
+   "genKai": "",
+   "entr": "25",
+   "amel": "1",
+   "torse": "50",
+   "casque": "25",
+   "bras": "",
+   "ceinture": "",
+   "jambe": "10",
+   "pied": "",
+   "redTai": "",
+   "redNin": "",
+   "caTai": "",
+   "caNin": "",
+   "caSpe": "",
+   "bAtt": "",
+   "bEsq": "",
+   "bonus": "Tension (Taï)\t1 tour de préparation : +50 % de dégâts à l'attaque suivante\t\t\t\t\t\t\nReport (Taï)\tSi l'attaque échoue, nouvelle tentative au tour suivant : +1 Attaque, -25 % de dégâts\t\t\t\t\t\t\nContre Carré (Nin)\tAnnule une attaque de même niveau par affinité supérieure (Contre Attaque)\t\t\t\t\t\t\nRedirection (Nin)\tSi l'attaque échoue, nouvelle tentative au tour suivant\t\t\t\t\t\t\nRupture\tPeut interrompre ses Ninjutsu ou sa Spécialisation sur demande\t\t\t\t\t\t\n",
+   "notes": "Malaxage +15%\n+2 Portée (Nin)\t\n+1 Connaissance du chakra\t\nMokuton 50% de leur capacité (Spé 25)\t\nRinnegan (Spé 75)\t\nInvestigation +3\t\t\nDiplomatique +1\t\t\n",
+   "photo": "data:image/jpeg;base64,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"
+  },
+  "lv": {
+   "base0": 26,
+   "b": {
+    "shintai": 40,
+    "seishin": 100,
+    "nindo": "",
+    "taijutsu": 1,
+    "nin": 30,
+    "genjutsu": "",
+    "supido": 25,
+    "seido": "",
+    "shikibetsu": 25,
+    "spe1": 110,
+    "spe2": "",
+    "spe3": "",
+    "vieMax": 1270,
+    "chakraMax": 4730
+   },
+   "a": {
+    "27": {
+     "shintai": 9
+    },
+    "28": {
+     "shintai": 1,
+     "spe1": 8
+    },
+    "29": {
+     "spe1": 9
+    },
+    "30": {
+     "spe1": 9
+    },
+    "31": {
+     "spe1": 9
+    },
+    "32": {
+     "spe1": 5,
+     "nin": 4
+    },
+    "33": {
+     "nin": 9
+    },
+    "34": {
+     "nin": 7,
+     "spe1": 2
+    },
+    "35": {
+     "spe1": 9
+    },
+    "36": {
+     "spe1": 9
+    },
+    "37": {
+     "spe1": 9
+    },
+    "38": {
+     "spe1": 9
+    },
+    "39": {
+     "spe1": 9
+    },
+    "40": {
+     "spe1": 3,
+     "nin": 0,
+     "supido": 6
+    },
+    "41": {
+     "nin": 0,
+     "supido": 9
+    },
+    "42": {
+     "nin": 0,
+     "supido": 9
+    },
+    "43": {
+     "nin": 0,
+     "supido": 9
+    },
+    "44": {
+     "nin": 0,
+     "supido": 9
+    },
+    "45": {
+     "nin": 0,
+     "supido": 9
+    },
+    "46": {
+     "nin": 0,
+     "supido": 9
+    },
+    "47": {
+     "nin": 0,
+     "supido": 9
+    },
+    "48": {
+     "nin": 0,
+     "spe1": 3,
+     "supido": 6
+    },
+    "49": {
+     "spe1": 9
+    },
+    "50": {
+     "spe1": 9
+    },
+    "51": {
+     "spe1": 4,
+     "nin": 5
+    },
+    "52": {
+     "nin": 9
+    },
+    "53": {
+     "nin": 9
+    },
+    "54": {
+     "nin": 9
+    },
+    "55": {
+     "nin": 9
+    }
+   },
+   "p": {},
+   "o": 26
+  },
+  "techs": [
+   {
+    "nom": "Escalade",
+    "cout": "",
+    "coutT": "",
+    "duree": "",
+    "arm": null,
+    "deg": null,
+    "pctMax": "",
+    "soinPV": "",
+    "soinCh": "",
+    "pvT": "",
+    "chT": "",
+    "bonus": "",
+    "rang": "D"
+   },
+   {
+    "nom": "Lancer d'armes de jet",
+    "cout": "",
+    "coutT": "",
+    "duree": "",
+    "arm": null,
+    "deg": null,
+    "pctMax": "",
+    "soinPV": "",
+    "soinCh": "",
+    "pvT": "",
+    "chT": "",
+    "bonus": "",
+    "rang": "D",
+    "portee": "3"
+   },
+   {
+    "nom": "Bushin",
+    "cout": "",
+    "coutT": "",
+    "duree": "",
+    "arm": null,
+    "deg": null,
+    "pctMax": "",
+    "soinPV": "",
+    "soinCh": "",
+    "pvT": "",
+    "chT": "",
+    "bonus": "",
+    "rang": "C"
+   },
+   {
+    "nom": "Kinobori (escalade chakra)",
+    "cout": "",
+    "coutT": "",
+    "duree": "",
+    "arm": null,
+    "deg": null,
+    "pctMax": "",
+    "soinPV": "",
+    "soinCh": "",
+    "pvT": "",
+    "chT": "",
+    "bonus": "",
+    "rang": "C"
+   },
+   {
+    "nom": "Henge (métamorphose)",
+    "cout": "",
+    "coutT": "",
+    "duree": "",
+    "arm": null,
+    "deg": null,
+    "pctMax": "",
+    "soinPV": "",
+    "soinCh": "",
+    "pvT": "",
+    "chT": "",
+    "bonus": "",
+    "rang": "D"
+   },
+   {
+    "nom": "Suimen (marche sur l'eau)",
+    "cout": "",
+    "coutT": "",
+    "duree": "",
+    "arm": null,
+    "deg": null,
+    "pctMax": "",
+    "soinPV": "",
+    "soinCh": "",
+    "pvT": "",
+    "chT": "",
+    "bonus": "",
+    "rang": "D"
+   },
+   {
+    "nom": "Pas souple (infiltration)",
+    "cout": "",
+    "coutT": "",
+    "duree": "",
+    "arm": null,
+    "deg": null,
+    "pctMax": "",
+    "soinPV": "",
+    "soinCh": "",
+    "pvT": "",
+    "chT": "",
+    "bonus": ""
+   },
+   {
+    "nom": "Kawarimi (permutation)",
+    "cout": "",
+    "coutT": "",
+    "duree": "",
+    "arm": null,
+    "deg": null,
+    "pctMax": "",
+    "soinPV": "",
+    "soinCh": "",
+    "pvT": "",
+    "chT": "",
+    "bonus": ""
+   },
+   {
+    "nom": "Enchevêtrement Mokuton",
+    "cout": "250",
+    "coutT": "110",
+    "duree": "2",
+    "arm": null,
+    "deg": {
+     "a": [
+      [
+       "nin",
+       "2"
+      ],
+      [
+       "spe1",
+       "3"
+      ]
+     ],
+     "f": "150",
+     "d": "2",
+     "r": false
+    },
+    "pctMax": "",
+    "soinPV": "",
+    "soinCh": "",
+    "pvT": "",
+    "chT": "",
+    "bonus": "",
+    "rang": "B",
+    "ame": true,
+    "portee": "3",
+    "zone": "5x5"
+   },
+   {
+    "nom": "Renforcement Mokuton",
+    "cout": "110",
+    "coutT": "110",
+    "duree": "3",
+    "arm": null,
+    "deg": {
+     "a": [
+      [
+       "nin",
+       "1"
+      ],
+      [
+       "spe1",
+       "1"
+      ]
+     ],
+     "f": "195",
+     "d": "2",
+     "r": false
+    },
+    "pctMax": "",
+    "soinPV": "",
+    "soinCh": "",
+    "pvT": "",
+    "chT": "",
+    "bonus": "Buff Taï",
+    "rang": "B",
+    "ame": true,
+    "portee": "0"
+   },
+   {
+    "nom": "Attaque Mokuton",
+    "cout": "250",
+    "coutT": "",
+    "duree": "",
+    "arm": null,
+    "deg": {
+     "a": [
+      [
+       "nin",
+       "2"
+      ],
+      [
+       "spe1",
+       "2"
+      ]
+     ],
+     "f": "125",
+     "d": "2",
+     "r": false
+    },
+    "pctMax": "",
+    "soinPV": "",
+    "soinCh": "",
+    "pvT": "",
+    "chT": "",
+    "bonus": "",
+    "rang": "B",
+    "ame": true,
+    "portee": "5"
+   },
+   {
+    "nom": "Soin Mokuton",
+    "cout": "250",
+    "coutT": "",
+    "duree": "",
+    "arm": null,
+    "deg": {
+     "a": [
+      [
+       "nin",
+       "3"
+      ]
+     ],
+     "f": "",
+     "d": "",
+     "r": false
+    },
+    "pctMax": "",
+    "soinPV": "125",
+    "soinCh": "",
+    "pvT": "",
+    "chT": "",
+    "bonus": "Si 6 sur 1d6 dégâts",
+    "rang": "B",
+    "ame": true,
+    "portee": "3"
+   },
+   {
+    "nom": "Armure Mokuton",
+    "cout": "300",
+    "coutT": "150",
+    "duree": "",
+    "arm": {
+     "a": [
+      [
+       "nin",
+       "3"
+      ],
+      [
+       "spe1",
+       "2"
+      ]
+     ],
+     "f": "",
+     "d": "2",
+     "r": false
+    },
+    "deg": null,
+    "pctMax": "",
+    "soinPV": "",
+    "soinCh": "",
+    "pvT": "",
+    "chT": "",
+    "bonus": "",
+    "rang": "B",
+    "ame": true,
+    "portee": "0"
+   },
+   {
+    "nom": "Attraction",
+    "cout": "300",
+    "coutT": "",
+    "duree": "",
+    "arm": null,
+    "deg": {
+     "a": [
+      [
+       "spe1",
+       "5"
+      ]
+     ],
+     "f": "",
+     "d": "2",
+     "r": false
+    },
+    "pctMax": "",
+    "soinPV": "",
+    "soinCh": "",
+    "pvT": "",
+    "chT": "",
+    "bonus": "Attire de 7 cases",
+    "rang": "B",
+    "ame": true,
+    "portee": "7"
+   },
+   {
+    "nom": "Répulsion",
+    "cout": "300",
+    "coutT": "",
+    "duree": "",
+    "arm": null,
+    "deg": {
+     "a": [
+      [
+       "spe1",
+       "5"
+      ]
+     ],
+     "f": "",
+     "d": "2",
+     "r": false
+    },
+    "pctMax": "",
+    "soinPV": "",
+    "soinCh": "",
+    "pvT": "",
+    "chT": "",
+    "bonus": "Repousse de 7 cases",
+    "rang": "B",
+    "ame": true,
+    "portee": "7"
+   },
+   {
+    "nom": "Télépathie",
+    "cout": "200",
+    "coutT": "",
+    "duree": "",
+    "arm": null,
+    "deg": null,
+    "pctMax": "",
+    "soinPV": "",
+    "soinCh": "",
+    "pvT": "",
+    "chT": "",
+    "bonus": "Communication alliés",
+    "rang": "B",
+    "portee": "12",
+    "ame": true
+   },
+   {
+    "nom": "Entrave",
+    "cout": "400",
+    "coutT": "",
+    "duree": "2",
+    "arm": null,
+    "deg": null,
+    "pctMax": "",
+    "soinPV": "",
+    "soinCh": "",
+    "pvT": "",
+    "chT": "",
+    "bonus": "Entrave mentale D20",
+    "rang": "B",
+    "ame": true
+   },
+   {
+    "nom": "Perception",
+    "cout": "200",
+    "coutT": "",
+    "duree": "",
+    "arm": null,
+    "deg": null,
+    "pctMax": "",
+    "soinPV": "",
+    "soinCh": "",
+    "pvT": "",
+    "chT": "",
+    "bonus": "+2 Perception",
+    "rang": "B",
+    "ame": true
+   },
+   {
+    "nom": "Résonance",
+    "cout": "200",
+    "coutT": "",
+    "duree": "",
+    "arm": null,
+    "deg": null,
+    "pctMax": "",
+    "soinPV": "",
+    "soinCh": "",
+    "pvT": "",
+    "chT": "",
+    "bonus": "+2 Résonance",
+    "rang": "B",
+    "ame": true
+   },
+   {
+    "nom": "Création de branche sculptée",
+    "cout": "150",
+    "coutT": "",
+    "duree": "",
+    "arm": null,
+    "deg": null,
+    "pctMax": "",
+    "soinPV": "",
+    "soinCh": "",
+    "pvT": "",
+    "chT": "",
+    "bonus": "Objet de taille S",
+    "rang": "C",
+    "ame": true
+   },
+   {
+    "nom": "Clone Mokuton",
+    "cout": "",
+    "coutT": "",
+    "duree": "",
+    "arm": null,
+    "deg": null,
+    "pctMax": "15",
+    "soinPV": "",
+    "soinCh": "",
+    "pvT": "",
+    "chT": "",
+    "bonus": "4 Maximum - Techniques Taï + Mokuton",
+    "rang": "B",
+    "ame": true
+   }
+  ],
+  "conso": [
+   {
+    "nom": "Pillule Perception",
+    "cout": "",
+    "coutT": "",
+    "duree": "",
+    "arm": null,
+    "deg": null,
+    "pctMax": "",
+    "soinPV": "",
+    "soinCh": "",
+    "pvT": "",
+    "chT": "",
+    "bonus": "+3 Perception 3 tours",
+    "qty": 1
+   },
+   {
+    "nom": "Pillule Précision",
+    "cout": "",
+    "coutT": "",
+    "duree": "",
+    "arm": null,
+    "deg": null,
+    "pctMax": "",
+    "soinPV": "",
+    "soinCh": "",
+    "pvT": "",
+    "chT": "",
+    "bonus": "+3 cases de portée 5 tours",
+    "qty": 1
+   },
+   {
+    "nom": "Pillule Nin",
+    "cout": "",
+    "coutT": "",
+    "duree": "",
+    "arm": null,
+    "deg": null,
+    "pctMax": "",
+    "soinPV": "",
+    "soinCh": "",
+    "pvT": "",
+    "chT": "",
+    "bonus": "+200 dégâts Nin 5 tours",
+    "qty": 0,
+    "fx": [
+     {
+      "t": "dmg",
+      "s": "nin",
+      "v": "+200"
+     }
+    ]
+   },
+   {
+    "nom": "Pillule de Vie",
+    "cout": "",
+    "coutT": "",
+    "duree": "5",
+    "arm": null,
+    "deg": null,
+    "pctMax": "",
+    "soinPV": "",
+    "soinCh": "",
+    "pvT": "100",
+    "chT": "",
+    "bonus": "+100 pv par tour 5 tours",
+    "qty": 1
+   },
+   {
+    "nom": "Bô",
+    "cout": "",
+    "coutT": "",
+    "duree": "",
+    "arm": null,
+    "deg": null,
+    "pctMax": "",
+    "soinPV": "",
+    "soinCh": "",
+    "pvT": "",
+    "chT": "",
+    "bonus": "",
+    "qty": 1
+   },
+   {
+    "nom": "Senbon",
+    "cout": "",
+    "coutT": "",
+    "duree": "",
+    "arm": null,
+    "deg": null,
+    "pctMax": "",
+    "soinPV": "",
+    "soinCh": "",
+    "pvT": "",
+    "chT": "",
+    "bonus": "",
+    "qty": 8
+   },
+   {
+    "nom": "Makibishi",
+    "cout": "",
+    "coutT": "",
+    "duree": "",
+    "arm": null,
+    "deg": null,
+    "pctMax": "",
+    "soinPV": "",
+    "soinCh": "",
+    "pvT": "",
+    "chT": "",
+    "bonus": "",
+    "qty": 5
+   },
+   {
+    "nom": "Kit radio",
+    "cout": "",
+    "coutT": "",
+    "duree": "",
+    "arm": null,
+    "deg": null,
+    "pctMax": "",
+    "soinPV": "",
+    "soinCh": "",
+    "pvT": "",
+    "chT": "",
+    "bonus": "",
+    "qty": 1
+   },
+   {
+    "nom": "Fil ninja renforcé",
+    "cout": "",
+    "coutT": "",
+    "duree": "",
+    "arm": null,
+    "deg": null,
+    "pctMax": "",
+    "soinPV": "",
+    "soinCh": "",
+    "pvT": "",
+    "chT": "",
+    "bonus": "5m",
+    "qty": 1
+   },
+   {
+    "nom": "Fusées de détresse",
+    "cout": "",
+    "coutT": "",
+    "duree": "",
+    "arm": null,
+    "deg": null,
+    "pctMax": "",
+    "soinPV": "",
+    "soinCh": "",
+    "pvT": "",
+    "chT": "",
+    "bonus": "Rouge (fuir la zone), Verte (rassemblement), Bleue (besoin de soin),  Jaune (garder ses distances), Orange (rester vigilant), Violet (faire un rapport)",
+    "qty": 1
+   }
+  ],
+  "etats": [
+   {
+    "id": "g5f9wa",
+    "n": "Nouvel état",
+    "g": ""
+   }
+  ],
+  "notes": []
+ }
+}
