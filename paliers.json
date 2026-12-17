@@ -2,23 +2,6 @@
  "app": "jdr-combat",
  "type": "paliers",
  "v": 1,
- "updatedAt": "2026-12-17T08:26:45.270Z",
- "paliers": [
-  {
-   "id": "mgqlj6",
-   "stat": "shintai",
-   "seuil": 25,
-   "cible": "vieMax",
-   "val": 5000,
-   "txt": ""
-  },
-  {
-   "id": "tji7d3",
-   "stat": "spe1",
-   "seuil": 100,
-   "cible": "nin",
-   "val": 500,
-   "txt": ""
-  }
- ]
+ "updatedAt": "2026-12-17T08:27:52.069Z",
+ "paliers": []
 }
