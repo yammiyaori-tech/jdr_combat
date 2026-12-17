@@ -1,15 +1,16 @@
-const $=s=>document.querySelector(s),KEY='jdr_combat_v1';
+const $=s=>document.querySelector(s),KEY='jdr_combat_v1',APP_VER='v16';
+(()=>{const w=document.getElementById('welcome-screen');if(w){const v=document.createElement('div');v.id='wver';v.textContent='Version '+APP_VER;w.appendChild(v)}})();
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const PF=[['vieMax','Vie max'],['chakraMax','Chakra max'],['armure','Réducteur armure de base'],['shintai','Shintaï'],['seishin','Seishin'],['nin','Ninjutsu'],['spe1','Spécialisation 1'],['spe2','Spécialisation 2'],['spe3','Spécialisation 3']];
 const IF=[['nom','Nom'],['cout','Coût chakra'],['coutT','Coût / tour'],['duree','Durée (tours)'],['arm','Réducteur +'],['soinPV','Soin PV'],['soinCh','Chakra +'],['pvT','PV / tour'],['chT','Chakra / tour'],['bonus','Bonus (texte)'],['deg','Dégâts infligés'],['pctMax','% max (clone)']];
 const T=(nom,o)=>Object.assign({nom,cout:'',coutT:'',duree:'',arm:null,deg:null,pctMax:'',soinPV:'',soinCh:'',pvT:'',chT:'',bonus:'',rang:'',ame:false,portee:'',zone:'',fx:[],etat:''},o);
-function seed(){return{etats:[],v:5,clones:[],cn:0,autoDl:false,order:[{n:'Moi',c:'me'}],reserve:0,
+function seed(){return{etats:[],notes:[],v:5,clones:[],cn:0,autoDl:false,order:[{n:'Moi',c:'me'}],reserve:0,
  lv:{base0: 1,b:{shintai:'',seishin:'',nindo:'',taijutsu:'',nin:'',genjutsu:'',supido:'',seido:'',shikibetsu:'',spe1:'',spe2:'',spe3:'',vieMax:'',chakraMax:''},a:{},p:{}},
  perso:{vieMax:0,chakraMax:0,armure:0,shintai:0,seishin:0,nindo:0,taijutsu:0,genjutsu:0,nin:0,supido:0,seido:0,shikibetsu:0,spe1:0,spe2:0,spe3:0},
  fiche:{prenom:'',nom:'',race:'',niveau:'',souvenirs:'',affinite:'',deplacement:'',lancer:'',phaseAtt:'',phaseDep:'',genKai:'',entr:'',amel:'',torse:'',casque:'',bras:'',ceinture:'',jambe:'',pied:'',redTai:'',redNin:'',caTai:'',caNin:'',caSpe:'',bAtt:'',bEsq:'',bonus:'',notes:''},
  pv:0,chakra:0,tour:1,pend:[],actifs:[],log:[],hist:[],techs:[],conso:[]}}
 const freshRuntime=()=>({etatOn:[],pos:{},grid:{w:18,h:18},ko:'',hadCh:false,clones:[],cn:0,autoDl:false,order:[{n:'Moi',c:'me'}],reserve:0,pv:0,chakra:0,tour:1,pend:[],actifs:[],log:[],hist:[]});
-const charOnly=x=>({v:5,perso:JSON.parse(JSON.stringify(x.perso||{})),fiche:JSON.parse(JSON.stringify(x.fiche||{})),lv:JSON.parse(JSON.stringify(x.lv||{})),techs:JSON.parse(JSON.stringify(x.techs||[])),conso:JSON.parse(JSON.stringify(x.conso||[])),etats:JSON.parse(JSON.stringify(x.etats||[]))});
+const charOnly=x=>({v:5,perso:JSON.parse(JSON.stringify(x.perso||{})),fiche:JSON.parse(JSON.stringify(x.fiche||{})),lv:JSON.parse(JSON.stringify(x.lv||{})),techs:JSON.parse(JSON.stringify(x.techs||[])),conso:JSON.parse(JSON.stringify(x.conso||[])),etats:JSON.parse(JSON.stringify(x.etats||[])),notes:JSON.parse(JSON.stringify(x.notes||[]))});
 let DB={v:1,activeId:'perso-1',characters:[Object.assign({id:'perso-1',label:'Personnage 1'},charOnly(seed()))]};
 let S=Object.assign(seed(),freshRuntime());
 function syncDB(){const i=DB.characters.findIndex(x=>x.id===DB.activeId);const item=Object.assign({id:DB.activeId,label:DB.characters[i]?.label||'Personnage'},charOnly(S));if(i<0)DB.characters.push(item);else DB.characters[i]=item}
