@@ -2,8 +2,8 @@ function ev(s){if(typeof s==='number')return s;s=String(s??'').trim();if(!s)retu
  const P=S.perso,K=Object.keys(P);try{return +new Function('ceil','floor','round','min','max','ceil5',...K,'return ('+s+')')
  (Math.ceil,Math.floor,Math.round,Math.min,Math.max,x=>Math.ceil(x/5)*5,...K.map(x=>P[x]))||0}catch(e){return 0}}
 const pct=(a,b)=>Math.max(0,Math.min(100,b?a/b*100:0));
-const snap=()=>{S.hist.push(JSON.stringify(S,(k,v)=>k==='hist'||k==='photo'||k==='notes'?undefined:v));if(S.hist.length>20)S.hist.shift()};
-function undo(){if(!S.hist.length)return;const h=S.hist,p=JSON.parse(h.pop());p.fiche.photo=S.fiche.photo;p.notes=S.notes;S=Object.assign(p,{hist:h});save()}
+const snap=()=>{S.hist.push(JSON.stringify(S,(k,v)=>k==='hist'||k==='photo'?undefined:v));if(S.hist.length>20)S.hist.shift()};
+function undo(){if(!S.hist.length)return;const h=S.hist,p=JSON.parse(h.pop());p.fiche.photo=S.fiche.photo;S=Object.assign(p,{hist:h});save()}
 function newFight(){if(!confirm('Nouveau combat : PV au max, effets et journal effacés ?'))return;const c=prompt("Chakra de départ (0 si tu n'as pas pu malaxer avant)","0");if(c===null)return;snap();
  S.pv=S.perso.vieMax;S.chakra=Math.max(0,Math.min(+c||0,S.perso.chakraMax));S.reserve=S.perso.chakraMax-S.chakra;S.order=S.order.filter(o=>o.c!='k');S.pos={};S.hadCh=+c>0;S.ko='';S.tour=1;S.actifs=[];S.log=[];S.pend=[];save()}
 const add=(k,i)=>{const it=(k=='t'?S.techs:S.conso)[i];let q;if(+it.pctMax>0){q=prompt('% du chakra max à insuffler (max '+it.pctMax+')',it.pctMax);if(q===null)return;q=Math.min(+q||0,+it.pctMax)}S.pend.push([k,i,q]);save()},rem=j=>{S.pend.splice(j,1);save()},stop=i=>{snap();S.actifs.splice(i,1);save()};
@@ -28,7 +28,6 @@ function validate(){snap();const L=[],P=S.perso;let pv=S.pv,ch=S.chakra,dealt=0;
  const al=S.order.slice(mi+1).filter(o=>o.c=='a').map(o=>esc(o.n)).join(', ');nv.filter(a=>a.now&&a.bonus).forEach(a=>{if(S.order.some(o=>o.c=='a'))L.push(`Buff ${esc(a.nom)} : actif dès ce tour pour ${al||'personne'} ; dès le tour suivant pour les autres alliés`)});
  S.order=S.order.filter(c=>{if(c.c!='k')return true;const t=ev(c.d)+ev(c.u);if(t){c.ch-=t;L.push(`${esc(c.n)} : −${t} (reste ${Math.max(0,c.ch)})`)}c.d=c.u='';if(c.ch<=0){L.push(`${esc(c.n)} dissipé`);delete S.pos[c.id];return false}return true}).concat(newCl);
  S.actifs=act.filter(a=>{if(a.tours==null)return true;a.tours--;if(a.tours<=0){L.push(`${a.nom} : terminé`);return false}return true}).concat(nv);
-  S.order.forEach(o=>{if(!o.st||!o.st.length)return;o.st=o.st.filter(s=>{if(s.tours==null)return true;s.tours--;if(s.tours<=0){L.push(`${esc(o.n)} : ${esc((s.ico||'')+' '+s.n)} terminé`);return false}return true})});
   if(ch<0)L.push('<span class=neg>⚠ Plus de chakra !</span>');
  pv=Math.max(0,Math.min(pv,P.vieMax));ch=Math.max(0,Math.min(ch,P.chakraMax));if(pv==0)L.push('<span class=neg>☠ PV à 0</span>');S.hadCh=S.hadCh||ch>0;S.ko=pv<=0?'PV':(ch<=0&&S.hadCh?'chakra':'');
  S.pv=pv;S.chakra=ch;S.log.unshift({t:S.tour,L,pv,ch,dealt});S.tour++;S.pend=[];
@@ -49,8 +48,7 @@ function render(){ensureIds();const P=S.perso,red=P.armure+stRed()+S.actifs.redu
  $('#log').mhtml=S.log.map(e=>`<div class=log><b>Tour ${e.t}</b> — PV ${e.pv} · Chakra ${e.ch}${e.dealt?` · ${e.dealt} dégâts infligés`:''}<br>${e.L.join('<br>')||'<i>Rien</i>'}</div>`).join('')||'<span class="muted">Aucun tour joué.</span>';
  $('#rsv').textContent=S.reserve;
  const mi=S.order.findIndex(o=>o.c=='me');
- $('#tl').mhtml=`<div class="tl">${S.order.map((o,i)=>`<div class="tln ${o.c}${S.sel==o.id?' sel':''}" onpointerdown="tlDown(event,${i})"><span class="num">${i+1}</span>${av(o)}${o.d||o.u?`<span class="dm">${esc(o.d||o.u)}</span>`:''}<small>${o.c=='me'?esc(S.fiche.prenom||'Moi'):esc(o.n)}${o.c=='k'?' · '+Math.max(0,o.ch):''}</small>${stBadges(o)}</div>`).join('')}</div>`;
- if(typeof KOSEEN==='undefined')window.KOSEEN=!!S.ko;else if(S.ko&&!KOSEEN)sndKO();KOSEEN=!!S.ko;
+ $('#tl').mhtml=`<div class="tl">${S.order.map((o,i)=>`<div class="tln ${o.c}${S.sel==o.id?' sel':''}" onpointerdown="tlDown(event,${i})"><span class="num">${i+1}</span>${av(o)}${o.d||o.u?`<span class="dm">${esc(o.d||o.u)}</span>`:''}<small>${o.c=='me'?esc(S.fiche.prenom||'Moi'):esc(o.n)}${o.c=='k'?' · '+Math.max(0,o.ch):''}</small></div>`).join('')}</div>`;
  $('#ko').style.display=S.ko?'flex':'none';$('#kop').textContent=S.ko=='PV'?'Tes PV sont tombés à 0.':'Tu n’as plus de chakra.';
  $('#alr').mhtml=alerts().map(x=>`<div class="alr">${x}</div>`).join('');
  $('#pcount').textContent=S.pend.length?S.pend.length+' action(s) prête(s)':'Aucune action lancée'}

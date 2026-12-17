@@ -16,7 +16,6 @@ const dsCls=s=>s.builtin?' tint':texOn(s)?' tx tx-'+s.tex:'';
 const texFixed=s=>texOn(s)&&TEX[s.tex].fixed;
 const texPal=s=>{const t=TEX[s.tex];return`--h1:${t.h};--h2:${(t.h+350)%360};--s:${t.s}%;--l1:${t.l1}%;--l2:${t.l2}%;--tc:${t.tc}`};
 const texSelect=s=>`<label>Texture des dés</label><select onchange="DEDIT.tex=this.value;renderDsEdit()">${Object.keys(TEX).map(k=>`<option value="${k}" ${(s.tex||'none')==k?'selected':''}>${TEX[k].n}</option>`).join('')}</select>`;
-const tcUI=s=>{const m=/--tc:(#[0-9a-fA-F]{6})/.exec(dsStyle0(s));return`<label>Couleur des chiffres${s.tc?'':' (auto)'}</label><div style="display:flex;gap:8px"><input type="color" value="${s.tc||(m?m[1]:'#000000')}" style="height:44px;padding:3px;flex:1" oninput="DEDIT.tc=this.value;renderDsPrev()"><button class="sm" onclick="DEDIT.tc=null;renderDsEdit()">Auto</button></div>`};
 /* sets prêts à l'emploi */
 const DS_PRESETS=[
  {name:'Acier brossé',tex:'steel',mat:{color:'#232830',rim:'#8d98a8'}},
@@ -35,5 +34,5 @@ function dsExportOne(id){const s=DSETS.find(x=>x.id==id);if(!s)return;const o={a
 function dsImportOne(f){if(!f)return;if(f.size>12e6){alert('Fichier trop lourd.');return}const r=new FileReader();
  r.onload=()=>{try{const o=JSON.parse(r.result);let s=o&&o.type=='diceSet'?o.set:(o&&o.name&&(o.crit||o.all||o.tex||o.color)?o:null);if(!s)throw 0;
   s=JSON.parse(JSON.stringify(s));s.id=uid();delete s.builtin;delete s.isNew;s.name=String(s.name||'Set importé').slice(0,60);
-  ['crit','fail','all'].forEach(k=>s[k]=s[k]&&typeof s[k]=='object'?s[k]:{});s.mat=Object.assign({},MAT0,s.mat||{});if(s.tex&&!TEX[s.tex])s.tex='none';if(s.tc&&!/^#[0-9a-f]{6}$/i.test(s.tc))delete s.tc;
+  ['crit','fail','all'].forEach(k=>s[k]=s[k]&&typeof s[k]=='object'?s[k]:{});s.mat=Object.assign({},MAT0,s.mat||{});if(s.tex&&!TEX[s.tex])s.tex='none';
   DSETS.push(s);dsSave();dsUse(s.id);openDiceSets()}catch(e){alert('Fichier de set de dés invalide.')}};r.readAsText(f)}

@@ -25,6 +25,6 @@ function rollFlat(){const d=DICE;dRead();sndRoll();d.bs=null;const f=d.f,m=d.m,r
  const end=()=>{els.forEach((e,i)=>{e.textContent=r[i];const w=e.parentNode;w.classList.remove('rolling');w.classList.add('pop');const c=dcls(r[i],f);if(c)w.classList.add(c)});dFinish(r,f,m)};
  if(animOff())return end();let t=0;const iv=setInterval(()=>{els.forEach(e=>e.textContent=1+Math.floor(Math.random()*f));t+=70;if(t>=900){clearInterval(iv);end()}},70)}
 function rollDice(){const d=DICE;if(d.busy)return;dRead();if(!can3d(d.n,d.f))return rollFlat();
- const f=d.f,n=d.n,m=d.m,box=$('#dtiles'),set=dsActive();d.busy=true;sndRoll();fxVib([25,35,25,45,25,55,25,65,25]);
+ const f=d.f,n=d.n,m=d.m,box=$('#dtiles'),set=dsActive();d.busy=true;sndRoll();
  if(animOff()){const r=[];for(let i=0;i<n;i++)r.push(1+Math.floor(Math.random()*f));const bs=d3ShowRest(box,f,n,r,set);return dFinish(r,f,m,bs)}
  try{d3Throw(box,f,n,set,(r,bs)=>dFinish(r,f,m,bs))}catch(e){d.busy=false;rollFlat()}}
