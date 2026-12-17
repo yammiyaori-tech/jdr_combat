@@ -1,6 +1,6 @@
 /* Service worker Floruto JDR — hors-ligne + mises à jour automatiques.
    Stratégie : réseau d'abord (les modifications arrivent dès qu'on est en ligne), cache en secours. */
-const VERSION='v17';
+const VERSION='v18';
 const CACHE='floruto-jdr-'+VERSION;
 const CORE=['./','index.html','style.css','manifest.json','icon-192.png',
  'js/welcome.js','js/morph.js','js/theme.js','js/core.js','js/storage.js','js/combat.js','js/tech.js','js/ui.js','js/fiche.js','js/niveaux.js','js/traps.js','js/menu.js','js/map.js','js/backups.js','js/notes.js','js/statuts.js','js/partie.js','js/ghconf.js','js/share.js','js/paliers.js','js/extras.js','js/dice3d.js','js/dicetex.js','js/diceset.js','js/dicerender.js','js/fx.js','js/music.js','audio/Floruto.mp3','js/diceui.js','js/main.js',
@@ -25,7 +25,7 @@ self.addEventListener('fetch',e=>{
  if(r.headers.has('range')){e.respondWith((async()=>{const c=await caches.open(CACHE),hit=await c.match(r.url,{ignoreSearch:true});return hit&&!/text\/html/.test(hit.headers.get('Content-Type')||'')?ranged(r,hit):fetch(r)})());return}
  e.respondWith((async()=>{
   const c=await caches.open(CACHE);
-  try{const res=await fetch(r);if(res&&res.ok&&res.type==='basic')c.put(r,res.clone());return res}
+  try{const res=await fetch(r,{cache:'no-cache'});if(res&&res.ok&&res.type==='basic')c.put(r,res.clone());return res}
   catch(err){const hit=await c.match(r,{ignoreSearch:true});if(hit)return hit;if(r.mode==='navigate'){const idx=await c.match('index.html');if(idx)return idx}throw err}
  })());
 });
