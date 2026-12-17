@@ -28,6 +28,7 @@ function openShare(){const ok=ghFReady();
  <label class="ck"><input type="checkbox" ${ghAuto()?'checked':''} onchange="try{localStorage.setItem(GH_A,this.checked?'1':'0')}catch(e){}">Envoi automatique de la fiche active après chaque modification</label>
  <p id="ghm" style="margin:8px 0;font-size:13px"></p>
  <section class="set"><h4><span>⬇</span>Importer un personnage</h4><div id="ghl"><p class="muted" style="margin:0">Chargement…</p></div></section>
+ <p class="muted" style="font-size:11px;text-align:center;margin:6px 0">Config : ${esc(GHF.o||'?')}/${esc(GHF.r||'?')} · jeton ${ghTokF()?'lu ('+ghTokF().length+' car.)':'ABSENT ou illisible'} · ${APP_VER}</p>
  <button class="p" style="width:100%;margin-top:6px" onclick="closeM()">Fermer</button>`;$('#modal').style.display='flex';
  const x=DB.characters.find(k=>k.id==DB.activeId);if(x&&GHC[x.id])ghMsg('⚠ La version en ligne de « '+esc(x.label)+' » a changé : l’envoi automatique est suspendu. « Envoyer ma fiche » te propose d’écraser, ou importe-la ci-dessous.',false);
  if(ok)ghPull()}
@@ -50,7 +51,7 @@ async function ghPull(quiet){if(!quiet)ghMsg('Lecture…');
  try{const r=await ghReq('/contents/'+encP(GHF.dir||'')+'?ref='+encodeURIComponent(GHF.b||'main'),{f:1});
   GHL=(Array.isArray(r)?r:[]).filter(f=>f.type=='file'&&/\.json$/i.test(f.name));const M=ghMeta(),mine=Object.values(M).map(m=>m.path);
   const el=$('#ghl');if(el)el.innerHTML=GHL.length?GHL.map((f,i)=>`<div class="chip"><span>${esc(f.name.replace(/-[a-z0-9]{1,8}\.json$/i,'').replace(/\.json$/i,'').replace(/-/g,' '))}${mine.includes(f.path)?' <small class="muted">· sur cet appareil</small>':''}</span><button class="sm" onclick="ghImport(${i})">Importer</button></div>`).join(''):'<p class="muted" style="margin:0">Aucune fiche en ligne pour l’instant.</p>'}
- catch(e){const el=$('#ghl');if(e.status==404){if(el)el.innerHTML='<p class="muted" style="margin:0">Aucune fiche en ligne pour l’instant.</p>';return}if(el)el.innerHTML='';ghMsg(esc(e.message),false)}}
+ catch(e){const el=$('#ghl');if(el)el.innerHTML='';if(e.status==404){try{await ghReq('',{f:1});if(el)el.innerHTML='<p class="muted" style="margin:0">Aucune fiche en ligne pour l’instant.</p>';return}catch(e2){e=e2}}ghMsg(esc(e.message)+' <small>(dépôt '+esc(GHF.o+'/'+GHF.r)+')</small>',false)}}
 async function ghFetch(path){const t=await ghReq('/contents/'+encP(path)+'?ref='+encodeURIComponent(GHF.b||'main'),{f:1,raw:true});
  const d=JSON.parse(t);if(!d||d.app!='jdr-combat'||!d.character)throw new Error('Ce fichier n’est pas une fiche valide.');return d.character}
 async function ghImport(i){const f=GHL[i];if(!f)return;ghMsg('Téléchargement…');
