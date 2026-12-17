@@ -364,6 +364,8 @@ html[data-theme=clair] nav button.on{color:var(--ac)}
 .ptl{display:flex;flex-direction:column;gap:6px}.pt{position:relative;display:flex;gap:8px;align-items:center;background:var(--c2);border:1px solid var(--line);border-left:4px solid var(--mut);border-radius:10px;padding:8px 10px}
 .pt.me{border-left-color:#34d399}.pt.a{border-left-color:#60a5fa}.pt.e{border-left-color:#f87171}.pt b{flex:1}.pt input{width:90px;flex:none}.pt .stbs{position:static;flex-direction:row}
 .set{background:var(--c2);border:1px solid var(--line);border-radius:14px;padding:10px 12px 12px;margin:10px 0}
-.set h4{margin:0 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);display:flex;gap:8px;align-items:center}
-.set h4 span{font-size:15px}.set label:first-child{margin-top:0}
+.set summary{list-style:none;cursor:pointer;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);display:flex;gap:8px;align-items:center;min-height:32px;font-weight:700}
+.set summary::-webkit-details-marker{display:none}.set summary::after{content:"▸";margin-left:auto;font-size:14px;transition:transform .15s}.set[open] summary::after{transform:rotate(90deg)}
+.set[open] summary{margin-bottom:8px}.set summary span{font-size:15px}.set label:first-of-type{margin-top:0}
+#wver{position:absolute;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom));text-align:center;font-size:12px;color:#fffa;text-shadow:0 1px 3px #000}
 .set .fg{margin:0}

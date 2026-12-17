@@ -1,4 +1,5 @@
-const $=s=>document.querySelector(s),KEY='jdr_combat_v1';
+const $=s=>document.querySelector(s),KEY='jdr_combat_v1',APP_VER='v15';
+(()=>{const w=document.getElementById('welcome-screen');if(w){const v=document.createElement('div');v.id='wver';v.textContent='Version '+APP_VER;w.appendChild(v)}})();
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const PF=[['vieMax','Vie max'],['chakraMax','Chakra max'],['armure','Réducteur armure de base'],['shintai','Shintaï'],['seishin','Seishin'],['nin','Ninjutsu'],['spe1','Spécialisation 1'],['spe2','Spécialisation 2'],['spe3','Spécialisation 3']];
 const IF=[['nom','Nom'],['cout','Coût chakra'],['coutT','Coût / tour'],['duree','Durée (tours)'],['arm','Réducteur +'],['soinPV','Soin PV'],['soinCh','Chakra +'],['pvT','PV / tour'],['chT','Chakra / tour'],['bonus','Bonus (texte)'],['deg','Dégâts infligés'],['pctMax','% max (clone)']];
