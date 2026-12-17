@@ -19,6 +19,7 @@ function openAdmin(){const L=PAL(),p=PEDIT!=null?L.find(x=>x.id==PEDIT):null,opt
  <div class="two"><button onclick="PEDIT=null;openAdmin()">${p?'Annuler':'Vider'}</button><button class="p" onclick="palSave()">${p?'Enregistrer':'Ajouter'}</button></div></section>
  <section class="set"><h4><span>☁️</span>Partage avec tous les joueurs</h4><p id="pal_st" class="muted" style="font-size:13px;margin:0 0 8px">${DB.palDirty?'⚠ Modifications <b>non publiées</b> : seuls toi les vois.':(DB.palAt?'✔ Synchronisé avec la version en ligne ('+esc(new Date(DB.palAt).toLocaleString('fr-FR'))+').':'Pas encore publié.')}</p>
  <div class="fg"><button class="p" onclick="palPublish()">⬆ Publier pour tous</button><button onclick="palSync(true)">⬇ Récupérer la version en ligne</button></div><p class="muted" style="font-size:12px;margin:8px 0 0">Les paliers publiés sont lus automatiquement par tous les joueurs à l’ouverture de l’appli (dépôt GitHub réglé dans Partage GitHub, jeton requis seulement pour publier).</p></section>
+ ${ghAdminUI()}
  <section class="set"><h4><span>🔁</span>Copier entre appareils / joueurs</h4><div class="fg"><button onclick="palCopy()">📋 Copier les paliers</button><button onclick="palPaste()">📥 Coller des paliers</button></div></section>
  <button class="p" style="width:100%;margin-top:6px" onclick="PEDIT=null;closeM()">Fermer</button>`;$('#modal').style.display='flex'}
 function palSave(){const g=i=>$('#'+i).value,seuil=+g('pa_t');if(!g('pa_t')||isNaN(seuil)){alert('Indique le seuil.');return}

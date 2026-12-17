@@ -28,6 +28,6 @@ async function bootStore(){try{
  }catch(e){}
  BOOTED=true;flush();fileRestore();backupReminder()}
 function backupReminder(){let last=0;try{last=+localStorage.getItem('jdr_last_export')||0;if(!last){last=+localStorage.getItem('jdr_first_seen')||0;if(!last){last=Date.now();localStorage.setItem('jdr_first_seen',last)}}}catch(e){return}
- const d=Math.floor((Date.now()-last)/864e5);if(d>=7&&$('#warn'))$('#warn').insertAdjacentHTML('beforeend',`<div class="alr" id="bkr">💾 Dernier export de sauvegarde : il y a ${d} jours. <button class="sm" onclick="exp()">Exporter</button> <button class="sm" onclick="this.parentNode.remove()">Plus tard</button></div>`)}
+ const d=Math.floor((Date.now()-last)/864e5);if(d>=7&&$('#warn'))$('#warn').insertAdjacentHTML('beforeend',`<div class="alr" id="bkr">☁ Ta fiche n’a pas été envoyée en ligne depuis ${d} jours. <button class="sm" onclick="openShare();ghPush(false)">Envoyer</button> <button class="sm" onclick="this.parentNode.remove()">Plus tard</button></div>`)}
 function applyData(data){DB=data;delete DB.app;delete DB.exportedAt;DB.characters=DB.characters.map((x,i)=>Object.assign({id:x.id||'perso-'+(i+1),label:x.label||'Personnage '+(i+1)},charOnly(x)));const x=DB.characters.find(c=>c.id===DB.activeId)||DB.characters[0];DB.activeId=x.id;S=Object.assign(seed(),charOnly(x),freshRuntime());resetCombat();save();profileUI();showView('f')}
 function save(){persist();render()}
